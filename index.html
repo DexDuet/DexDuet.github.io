@@ -2,17 +2,81 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DexDuet</title>
+<meta name="description" content="DexDuet: Generalist Bimanual Dexterity through a Unified Goal Space">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap">
 <style>
-body { margin: 0; min-height: 100vh; display: grid; place-content: center; text-align: center; padding: 0 16px;
-       font-family: system-ui, sans-serif; background: #FBFAFD; color: #343434; }
-h1 { margin: 0 0 8px; font-size: 2.5rem; }
-p { margin: 0; color: #6B7280; }
+/* Header band runs from the paper's left-hand blue to its right-hand pink and carries the red CMU wordmark, then one reading column. Single light look on purpose. */
+:root {
+  --left: #BCD3EC; --mid: #DAD6EA; --right: #F3C9DA; --navy: #0E182A; --sky: #2868B2; --soft: #384056; --cmu: #C41230;
+  --bg: #EEF2F9; --fg: #2B3040; --line: #CBD3E2;
+  --display: "Space Grotesk", system-ui, sans-serif; --text: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.65 var(--text); }
+.wrap { max-width: 960px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { background: linear-gradient(100deg, var(--left), var(--mid) 52%, var(--right)); color: var(--navy);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+header .wrap { padding-block: clamp(48px, 9vw, 88px); text-align: center; }
+/* --t: title size; always two lines, line 1 fills the width on small screens */
+header { --t: min(3.25rem, calc((100vw - 32px) / 23)); }
+header .wrap { max-width: none; }
+h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: var(--t); line-height: 1.25; white-space: nowrap; }
+h1 b { font-weight: 700; font-size: 1.4em; line-height: 1.1; }
+h1 b span { color: var(--sky); }
+.authors { margin: 28px 0 0; color: var(--soft); font-size: max(1rem, calc(var(--t) * 0.467)); }
+.authors { text-wrap: balance; }
+.authors span { white-space: nowrap; }
+.affil { display: block; width: min(400px, 64vw); margin: 26px auto 0; fill: var(--cmu); }
+/* Not links yet: swap each span for an <a href> when the paper / code is out. */
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; gap: 9px; padding: 10px 20px; border-radius: 999px;
+  background: var(--navy); color: #fff; font-size: 1rem; line-height: 1.3; white-space: nowrap; cursor: default; }
+.btn svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn b { font-weight: 600; }
+.btn i { font-style: normal; font-size: .875rem; color: #BCD3EC; }
+main { padding-block: 56px 72px; display: grid; gap: 56px; }
+section { min-width: 0; }
+h2 { margin: 0 0 16px; font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1.2; text-align: center; }
+/* The paper figure has a white ground, so it sits on a white card, as wide as the videos. */
+.teaser { display: block; margin: 0 0 28px;
+  padding: clamp(4px, 1vw, 14px); background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.teaser img { display: block; width: 100%; height: auto; }
+.teaser:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.abstract { max-width: 44em; margin: 0 auto; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+video:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 </style>
 </head>
 <body>
-<h1>DexDuet</h1>
-<p>Coming soon</p>
+<header>
+  <div class="wrap">
+    <h1><b>Dex<span>Duet</span></b>: Generalist Bimanual Dexterity<br>through a Unified Goal Space</h1>
+    <p class="authors"><span>He Zhu,</span> <span>Yuxuan Kuang,</span> <span>Kashu Yamazaki,</span> <span>Lalit Jayanti,</span> <span>Shubham Tulsiani,</span> <span>Katerina Fragkiadaki</span></p>
+    <svg class="affil" role="img" aria-label="Carnegie Mellon University" viewBox="0 0 144.68 12.81"><path d="M42.43 3.72v5.33h.89v.35h-3.56v-.35h.89V4.09h-.69v-.37h2.47zM7.34.27h-.32c-.01.27-.16.39-.43.39-.55 0-1.35-.67-2.29-.67C1.62 0 0 2.64 0 4.96s1.54 4.65 4.13 4.65c1.57 0 2.15-.74 2.57-.74.27 0 .32.24.32.54h.35v-3.2h-.35l-.08.44c-.18 1.06-1 2.62-2.69 2.62-1.49 0-2.06-1.29-2.06-4.46 0-3.33.79-4.45 2.11-4.45 1.49 0 2.51 1.67 2.72 3h.32V.27Zm4.58 7.6c-.03.68-.41 1.24-1.02 1.24-.88 0-.91-.74-.91-1.3 0-.68.08-1.13.91-1.22l1.02-.1v1.39Zm2.35.43c0 .33-.22.72-.37.72-.23 0-.28-.24-.28-.64V5.42c0-1.47-1.38-1.83-2.7-1.83s-2.23.63-2.23 1.35c0 .45.26.84.84.84.49 0 .79-.32.79-.77 0-.66-.68-.66-.68-.68 0-.29.76-.39 1.2-.39.97 0 1.09.36 1.09 1.13v1.08l-1.26.1c-1.17.09-2.45.4-2.45 1.74 0 1.12 1 1.57 2 1.57.5 0 1.39-.19 1.73-.81.23.54.71.81 1.29.81.84 0 1.38-.5 1.38-1.26h-.33Zm119.76-4.6v5.33h.89v.35h-3.56v-.35h.89V4.07h-.89V3.7h2.67zM56.82 6.45 58.95.34h2.94V.7h-.85v8.35h.84v.36h-3.54v-.36h.86V.8h-.03l-3 8.6h-.35L52.76.64h-.03v7.31c0 1.04.27 1.1.97 1.1h.04v.36h-2.23v-.36c.74 0 .87-.43.87-.98V.71h-.87V.34h3.23l2.08 6.11Zm7.13-.51v-.87c0-.86.37-1.13.81-1.13.62 0 .81.42.81 1.13v.87h-1.62Zm0 .35h3.55c-.01-1.39-1.3-2.73-2.65-2.7-1.52 0-2.83 1.31-2.83 3.05s1.22 2.92 2.87 2.92 2.37-.98 2.65-2.25h-.35c-.28 1.2-.91 1.88-1.92 1.88-1.2 0-1.33-.94-1.33-1.81V6.3Zm53.5-.37v-.87c0-.86.37-1.13.81-1.13.62 0 .81.42.81 1.13v.87h-1.62Zm0 .35H121c-.01-1.39-1.3-2.73-2.65-2.7-1.52 0-2.83 1.31-2.83 3.05s1.22 2.92 2.87 2.92 2.37-.98 2.65-2.25h-.35c-.28 1.2-.91 1.88-1.92 1.88-1.2 0-1.33-.94-1.33-1.81V6.28Z"/><path d="M67.52.36v.32h.89v8.36h-.89v.36h3.56v-.36h-.89V.36h-2.67zm3.81 0v.32h.89v8.36h-.89v.36h3.55v-.36h-.89V.36h-2.66zm7.64 7.48c0 .97-.4 1.37-1.06 1.37s-1.06-.4-1.06-1.37V5.31c0-.97.4-1.37 1.06-1.37s1.06.4 1.06 1.37v2.53Zm2.01-1.27c0-1.76-1.36-2.99-3.06-2.99s-3.06 1.22-3.06 2.99 1.37 2.99 3.06 2.99 3.06-1.22 3.06-2.99M90.22.65h.9v5.72c0 2 1.38 3.21 3.48 3.21 2.37 0 3.4-1.25 3.4-3.14V1.55c0-.75.21-.89.67-.89h.26V.31h-2.26v.34h.16c.66 0 .75.2.75.95v4.97c0 1.75-1.09 2.55-2.19 2.55-1.88 0-2.25-1.26-2.37-2.91V.65h.84V.31h-3.64v.34Zm22.31 8.88h.35l1.91-4.51c.39-.84.59-.95.89-.96h.12v-.35h-2.01v.36h.24c.37 0 .54-.02.54.31 0 .21-.07.41-.22.78l-.88 2.06-1.4-3.15h.71v-.36h-3.23v.36h.61l2.37 5.46Zm14.35 0h.31c.06-.21.2-.31.45-.31.33 0 .73.31 1.46.31 1.22 0 2.06-1.06 2.06-2.11 0-1.57-1.08-1.69-2.46-1.88-.72-.1-1.13-.21-1.13-.77 0-.61.53-.86 1.22-.86.97 0 1.34.64 1.66 1.48h.3V3.56h-.29c0 .15-.13.28-.38.28-.41 0-.75-.28-1.34-.28-1.29 0-1.92 1.09-1.92 1.92 0 1.66 1.26 1.8 2.24 1.92.93.12 1.26.18 1.26.77 0 .68-.57.99-1.26.99-.98 0-1.65-.85-1.88-1.79h-.31v2.16Zm-17.8-5.83v5.33h.89v.35h-3.55v-.35h.89V4.07h-.89V3.7h2.66zm-1.77-1.78c0 .49.39.89.89.89s.89-.39.89-.89-.39-.89-.89-.89-.89.39-.89.89m24.94 0c0 .49.39.89.89.89s.89-.39.89-.89-.39-.89-.89-.89-.89.39-.89.89M29.76 5.93v-.87c0-.86.37-1.13.81-1.13.62 0 .81.42.81 1.13v.87h-1.62Zm0 .35h3.55c-.01-1.39-1.3-2.73-2.65-2.7-1.52 0-2.83 1.31-2.83 3.05s1.22 2.92 2.87 2.92 2.37-.98 2.65-2.25H33c-.28 1.2-.91 1.88-1.92 1.88-1.2 0-1.33-.94-1.33-1.81V6.29Zm15.55-.35v-.87c0-.86.37-1.13.81-1.13.46 0 .81.27.81 1.13v.87h-1.62Zm0 .35h3.55c-.01-1.39-1.3-2.73-2.65-2.7-1.52 0-2.83 1.31-2.83 3.05s1.22 2.92 2.87 2.92 2.37-.98 2.65-2.25h-.35c-.28 1.2-.91 1.88-1.92 1.88-1.2 0-1.33-.94-1.33-1.81V6.29Zm59.97 2.75V5.55c0-1.39-.59-2.04-1.82-2.04-.86 0-1.74.5-2.09 1.24V3.71H98.7v.35h.89v4.97h-.89v.35h3.43v-.35h-.76v-3.4c.11-.48.72-1.58 1.42-1.58.47 0 .7.16.7 1.03v3.95h-.73v.35h3.4v-.35h-.89Z"/><path d="M83.64 3.74v1.04c.35-.75 1.22-1.24 2.09-1.24 1.22 0 1.82.65 1.82 2.04v3.48h.89v.35h-3.4v-.35h.73V5.11c0-.86-.24-1.03-.7-1.03-.7 0-1.31 1.1-1.42 1.58v3.4h.76v.35h-3.43v-.35h.89V4.08h-.89v-.35h2.67ZM26.93 9.05V5.57c0-1.39-.59-2.04-1.82-2.04-.86 0-1.74.5-2.09 1.24V3.73h-2.67v.35h.89v4.97h-.89v.35h3.43v-.35h-.76v-3.4c.11-.48.72-1.58 1.42-1.58.47 0 .7.16.7 1.03v3.95h-.73v.35h3.4v-.35h-.89Zm13.73-7.09c0 .49.39.89.89.89s.89-.39.89-.89-.39-.89-.89-.89-.89.39-.89.89M142.67 3.7v.37c.55 0 .79.05.79.3 0 .21-.07.41-.22.78l-.88 2.06-1.4-3.14h.73V3.7h-4.44V.94h-.23c0 1.36-.93 2.77-2.23 2.77v.37h.68v3.98c0 1.22 1.06 1.47 1.42 1.47.79 0 1.31-.32 1.71-.99l-.28-.15c-.15.23-.36.54-.68.54-.26 0-.39-.18-.39-.61V4.07h1.8l2.35 5.43-.81 1.92s-.05.06-.1.06-.08-.03-.1-.07a.873.873 0 0 0-.85-.64c-.49 0-.89.39-.89.89 0 .35.2.64.48.79 0 0 .02 0 .03.01.02 0 .03.02.05.02.1.04.21.07.32.07.75.06 1.13-.49 1.39-1.05.06-.13.11-.26.16-.38.11-.27.31-.74.54-1.29s.22-.52.22-.52l1.81-4.28c.39-.84.54-.95 1-.95v-.37h-2.01ZM19.06 3.52c-.82 0-1.46.57-1.7 1.21h-.03v-.98h-2.64v.36h.89v4.95h-.89v.35h3.85v-.35h-1.18V6.29c0-.83.22-1.68.76-2.14.03-.02.07-.03.11-.01.04.02.06.07.06.11-.04.1-.06.22-.07.37-.02.47.37.84.88.84.62 0 .98-.45.98-.94 0-.62-.41-.99-1.02-.99Zm19.39.42s.06-.02.08 0 .02.04 0 .07a.545.545 0 0 0 .34.82c.37.08.69-.19.69-.54 0-.23-.14-.4-.3-.5s-.36-.15-.57-.15c-.34 0-.69.18-.95.4l-.18-.12c-.35-.21-.82-.34-1.43-.34-1.08 0-2.24.71-2.24 1.88 0 .71.39 1.26 1.07 1.57v.03c-.5.06-1.29.41-1.29 1.48 0 .64.3 1.13.84 1.29v.03c-.52.14-1.11.66-1.11 1.28 0 .95 1.12 1.69 2.55 1.69 1.79 0 2.96-1.21 2.96-2.78 0-1.25-.62-1.82-1.88-1.79h-2.14c-.32 0-.54-.01-.54-.36 0-.32.49-.67.98-.67.09 0 .23.07.26.08.16.05.32.08.53.08 1.11 0 2.29-.63 2.29-1.85 0-.38-.16-.9-.47-1.22a.048.048 0 0 1 0-.07c.12-.1.27-.18.34-.22.06-.03.1-.05.15-.07Zm-1.71 5.92c1.29 0 1.63.05 1.63.84 0 .94-1.15 1.8-2.45 1.8-1.16 0-1.72-.71-1.74-1.33 0-.57.28-.94.63-1.31h1.93Zm.22-4.4c0 1.5-.35 1.55-.81 1.55-.52 0-.79-.1-.79-1.59 0-1.04.12-1.49.79-1.49.61 0 .8.04.81 1.52Zm88.55-1.99c-.82 0-1.46.57-1.7 1.21h-.03V3.7h-2.64v.36h.89v4.95h-.89v.35h3.85v-.35h-1.18V6.24c0-.83.22-1.67.76-2.14.03-.02.07-.03.11-.01.04.02.06.07.06.11-.03.1-.06.22-.07.37-.02.47.37.84.88.84.62 0 .98-.45.98-.94 0-.62-.41-.99-1.02-.99Z"/></svg>
+    <div class="links">
+      <span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z M14 2.5V7.5h5 M9 12h7 M9 16h7"/></svg><b>Paper</b><i>Coming soon</i></span>
+      <span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5 3 12l5.5 5.5 M15.5 6.5 21 12l-5.5 5.5"/></svg><b>Code</b><i>Coming soon</i></span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>Abstract</h2>
+    <a class="teaser" href="assets/teaser.webp"><img src="assets/teaser.webp" width="2800" height="1040" alt="DexDuet overview: 1,000 training objects and over 1.8 million dexterous grasps, 15 skills in one policy, one unified goal space for long-horizon tasks, and agent search results on 13 tasks"></a>
+    <p class="abstract">Bimanual dexterous manipulation requires coordinating two hands across diverse contact-rich behaviors, from grasping and handovers to cooperative manipulation and precise assembly. Existing methods largely rely on task-specific demonstrations or policies, while generalist object-centric policies primarily target single-hand manipulation. We introduce <b>DexDuet</b>, a framework that unifies bimanual skill learning and planning through a compact, contact-aware goal space. Each goal specifies a target object pose, a two-bit hand–object contact state, and optional palm-level grasp constraints, spanning all 15 contact transitions in prehensile manipulation. With grasp-guided exploration, we train a generalist bimanual policy through large-scale reinforcement learning over randomly sampled goals across 1,000 objects. The policy achieves 80.5% average success across all 15 transitions and 73.3% on geometrically distant unseen objects. Beyond short-horizon contact transitions, DexDuet enables vision-language agents to compose sparse object-centric goals while delegating low-level closed-loop control to the dexterous policy. By abstracting away geometry- and scene-dependent motor control, agents can efficiently discover reusable strategies that generalize across task instances. Across 13 downstream tasks, DexDuet reduces exploration time by 19× and achieves over 5× higher success rates in held-out scenarios compared to inverse-kinematics-based control. Together, these results establish a foundation for generalizable bimanual dexterity across objects, tasks, and environments.</p>
+  </section>
+  <section>
+    <h2>Video</h2>
+    <video src="assets/overview.mp4" poster="assets/overview.jpg" controls playsinline preload="none" aria-label="Narrated overview of DexDuet"></video>
+  </section>
+  <section>
+    <h2>Real-World Demo</h2>
+    <video src="assets/real_world.mp4" poster="assets/real_world.jpg" controls loop muted playsinline preload="none" aria-label="Real-world demonstration: bowl handover"></video>
+  </section>
+</main>
 </body>
 </html>
